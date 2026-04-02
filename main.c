@@ -11,12 +11,20 @@ static struct proc_dir_entry *proc_entry;
 static ssize_t proc_read(struct file *file, char __user *user_buffer,
                          size_t count, loff_t *pos)
 {
+    
+    memcpy(file, )
     return 0;
 }
 /* TODO: Implement this function */
 static ssize_t proc_write(struct file *file, const char __user *user_buffer,
                           size_t count, loff_t *pos)
 {
+    int pid;
+    char buffer[128]; 
+    if(copy_from_user(buffer, user_buffer, count)){
+        return -1;
+    }
+    kstrtoint()
     return count;
 }
 static const struct proc_ops proc_file_ops = {
