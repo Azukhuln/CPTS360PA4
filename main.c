@@ -11,22 +11,46 @@ static struct proc_dir_entry *proc_entry;
 static ssize_t proc_read(struct file *file, char __user *user_buffer,
                          size_t count, loff_t *pos)
 {
+    char buffer[BUFFER_SIZE];
+    int length;
+
+    if (*pos > 0){
+        return 0;
+    }
     
-    memcpy(file, )
-    return 0;
+    length = snprintf(buffer, BUFFER_SIZE, "Counter value: %d\n", counter);
+
+    if (copy_to_user(user_buffer, buffer, length)){
+        return -EFAULT;
+    }
+
+    *pos = length;
+        
+    return length;
 }
 /* TODO: Implement this function */
 static ssize_t proc_write(struct file *file, const char __user *user_buffer,
                           size_t count, loff_t *pos)
 {
-    int pid;
-    char buffer[128]; 
-    if(copy_from_user(buffer, user_buffer, count)){
-        return -1;
+    
+    char buffer[BUFFER_SIZE]; 
+
+    if (count >= BUFFER_SIZE){
+        return -EINVAL;
     }
-    kstrtoint()
+
+    if(copy_from_user(buffer, user_buffer, count)){
+        return -EFAULT;
+    }
+    buffer[count] = '\0';
+
+    if(kstrtoint(buffer, 128, &counter) != 0){
+        return -EINVAL;
+    };
+
     return count;
 }
+//refine variables by evaluating remaining functions. 
 static const struct proc_ops proc_file_ops = {
     .proc_read = proc_read,
     .proc_write = proc_write,
