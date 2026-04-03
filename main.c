@@ -44,7 +44,7 @@ static ssize_t proc_write(struct file *file, const char __user *user_buffer,
     }
     buffer[count] = '\0';
 
-    if(kstrtoint(buffer, 128, &counter) != 0){
+    if(kstrtoint(buffer, 10, &counter) != 0){
         return -EINVAL;
     };
 
