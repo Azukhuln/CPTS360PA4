@@ -14,17 +14,17 @@ static ssize_t proc_read(struct file *file, char __user *user_buffer,
     char buffer[BUFFER_SIZE];
     int length;
 
-    if (*pos > 0){
+    if (*pos > 0){ //pos stands for position, if position is ever greater than 0, this function ends. 
         return 0;
     }
     
-    length = snprintf(buffer, BUFFER_SIZE, "Counter value: %d\n", counter);
+    length = snprintf(buffer, BUFFER_SIZE, "Counter value: %d\n", counter); //snprint returns the needed length
 
-    if (copy_to_user(user_buffer, buffer, length)){
+    if (copy_to_user(user_buffer, buffer, length)){ //if the buffer we are trying to copy to is too small, error is returned. 
         return -EFAULT;
     }
 
-    *pos = length;
+    *pos = length; //if length is ever anything but 0, then it will end the copy. (see above)
         
     return length;
 }
@@ -35,16 +35,16 @@ static ssize_t proc_write(struct file *file, const char __user *user_buffer,
     
     char buffer[BUFFER_SIZE]; 
 
-    if (count >= BUFFER_SIZE){
+    if (count >= BUFFER_SIZE){ //if count is bigger than the buffer size, we return an error
         return -EINVAL;
     }
 
-    if(copy_from_user(buffer, user_buffer, count)){
+    if(copy_from_user(buffer, user_buffer, count)){ //if the buffer we are trying to commit to is too small, we return an error. 
         return -EFAULT;
     }
     buffer[count] = '\0';
 
-    if(kstrtoint(buffer, 10, &counter) != 0){
+    if(kstrtoint(buffer, 10, &counter) != 0){ //if anything other than a string is put in, we return an error. 
         return -EINVAL;
     };
 
